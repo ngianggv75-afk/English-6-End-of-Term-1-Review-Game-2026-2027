@@ -8,8 +8,16 @@
 :root{--teal:#087f8c;--teal2:#dff7f5;--pink:#ff8eaa;--pink2:#fff0f4;--ink:#193044;--muted:#64748b;--gold:#ffc857;--green:#16865b;--red:#d84a5b;--paper:#fff;--line:#dce8ec;--shadow:0 12px 32px #0b52621a}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#e7fbfa,#fff5f7 58%,#fff9e9);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);min-height:100vh}
 button{font:inherit;cursor:pointer;border:0}button:disabled{opacity:.45;cursor:not-allowed}
-header{background:linear-gradient(110deg,#087f8c,#14a6a0);color:white;padding:16px max(18px,calc((100vw - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 5px 18px #075e6633}
-.brand{font-weight:900;letter-spacing:.3px}.brand small{display:block;font-weight:500;opacity:.85;font-size:12px}
+header{background:linear-gradient(110deg,#087f8c,#14a6a0);color:white;padding:12px max(18px,calc((100vw - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px;box-shadow:0 5px 18px #075e6633;min-height:82px}
+.header-left{display:flex;align-items:center;gap:11px;min-width:0}
+.personal-logo{width:30px;height:30px;flex:0 0 30px;object-fit:contain;border-radius:50%;background:#fff}
+.brand{font-weight:900;letter-spacing:.3px;line-height:1.25}.brand small{display:block;font-weight:500;opacity:.85;font-size:12px;margin-top:3px}
+#headerScore{font-size:13px;font-weight:800;white-space:nowrap;margin-left:10px;background:#ffffff20;padding:7px 10px;border-radius:20px}
+.school-brand{display:flex;align-items:center;gap:10px;margin-left:auto;flex:0 0 auto}
+.school-logo{width:58px;height:58px;object-fit:contain;background:#fff;border:2px solid #fff;border-radius:50%;box-shadow:0 2px 8px #063b4a40}
+.school-name{font-size:16px;font-weight:900;line-height:1.2;letter-spacing:.15px;white-space:nowrap;text-align:left}
+@media(max-width:650px){header{padding:10px 14px;gap:10px;flex-wrap:wrap}.header-left{flex:1 1 100%;gap:9px}.brand{font-size:14px}.brand small{font-size:10px}.personal-logo{width:30px;height:30px;flex-basis:30px}.school-brand{margin-left:39px}.school-logo{width:48px;height:48px}.school-name{font-size:14px}#headerScore{margin-left:auto;font-size:11px;padding:6px 8px}}
+@media(max-width:380px){.school-brand{margin-left:0}.school-logo{width:42px;height:42px}.school-name{font-size:13px}.brand small{font-size:9px}}
 .wrap{max-width:1120px;margin:24px auto;padding:0 16px 50px}.hero,.panel,.stage{background:var(--paper);border:1px solid #e2edef;border-radius:24px;box-shadow:var(--shadow)}
 .hero{padding:24px;display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:center;overflow:hidden}
 h1{font-size:clamp(25px,4vw,42px);line-height:1.08;margin:0 0 12px;color:#075e68}.lead{color:var(--muted);line-height:1.6;margin:0 0 16px}
@@ -33,7 +41,7 @@ footer{text-align:center;color:#718096;font-size:12px;margin:24px 0}
 </style>
 </head>
 <body>
-<header><div class="brand">🐷 PIGGY REVIEW ADVENTURE <small>ENGLISH 6 · END-OF-TERM 1 · 2026–2027</small></div><div id="headerScore">⭐ 0 points</div></header>
+<header><div class="header-left"><img class="personal-logo" src="./LogoZang.png" alt="Logo NTG"><div class="brand">🐷 PIGGY REVIEW ADVENTURE <small>ENGLISH 6 · END-OF-TERM 1 · 2026–2027</small></div><div id="headerScore">⭐ 0 points</div></div><div class="school-brand"><img class="school-logo" src="./NT_Bay.PNG" alt="Logo Trường TH&THCS Bình Thuận"><div class="school-name">TRƯỜNG TH&THCS<br>BÌNH THUẬN</div></div></header>
 <main class="wrap">
 <section class="hero">
  <div><span class="pill">LEARN · PLAY · SHINE</span><h1>The Piggy Review Adventure!</h1><p class="lead">Chinh phục 10 chặng ôn tập Tiếng Anh 6. Trả lời đúng để nhận sao, xem giải thích và bản dịch tiếng Việt. Đạt 80% để mở khóa chặng tiếp theo nhé!</p>
