@@ -182,7 +182,7 @@ function trackerPing(state,force=false){
  if(!/^https:\/\/script\.google\.com\/macros\/s\//.test(TRACKER_ENDPOINT))return;
  const now=Date.now();if(!force&&now-lastTrackerSend<15000)return;lastTrackerSend=now;
  const completedCount=completed.size;
- const body={action:'ping',sessionId:trackerSessionId,state:completedCount>=10?'completed':trackerState,stage:currentStage+1,stageName:stages[currentStage]?.[0]||'Home',points:totalPoints,completed:completedCount};
+ const effectiveState=completedCount>=10?'completed':trackerState;const body={action:'ping',sessionId:trackerSessionId,state:effectiveState,stage:effectiveState==='visited'?0:currentStage+1,stageName:effectiveState==='visited'?'Trang chủ':(stages[currentStage]?.[0]||'Home'),points:totalPoints,completed:completedCount};
  try{fetch(TRACKER_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),keepalive:true}).catch(()=>{})}catch(e){}
 }
 function formatTrackerDate(value){if(!value)return '—';const d=new Date(value);return isNaN(d)?'—':d.toLocaleString('vi-VN',{hour12:false})}
