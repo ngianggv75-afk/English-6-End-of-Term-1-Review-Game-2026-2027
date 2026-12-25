@@ -10,7 +10,7 @@ The game now contains the teacher dashboard UI and anonymous activity pings. The
 4. Save the project and run **setupTracker** once. Approve the requested Google permissions.
 5. When prompted, create a teacher dashboard PIN of at least 6 characters. Keep it private.
 
-The script creates a tab named **Student activity**. Do not share the spreadsheet with students.
+The script creates tabs named **Student activity** (live sessions) and **Visit log** (one row per first visit in each browser tab session). The public counter on the game page reads aggregate totals from Visit log. Do not share the spreadsheet with students.
 
 ## 2. Deploy the Apps Script web app
 
@@ -32,7 +32,7 @@ Replace the placeholder with the deployed `/exec` URL, commit the change, and al
 
 ## What is recorded
 
-- A random per-tab session code (not a student's name).
+- A random per-tab session code (not a student's name); one first-visit event per session is added to Visit log for daily/monthly/yearly totals.
 - First visit and most recent activity time.
 - Current stage, points and number of completed stages.
 - Active means the browser sent a heartbeat in the last 90 seconds.
