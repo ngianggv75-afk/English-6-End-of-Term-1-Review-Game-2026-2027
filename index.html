@@ -184,7 +184,7 @@ const speaking=[
 let currentStage=0, currentIndex=0, stageCorrect=0, totalPoints=0, answered=false, completed=new Set(), unlocked=0, wrongAudio=0;
 const $=id=>document.getElementById(id);
 // Set this to the deployed Google Apps Script Web App URL after deployment.
-const TRACKER_ENDPOINT='PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
+const TRACKER_ENDPOINT='https://script.google.com/macros/s/AKfycbzru6wic3U9fdvFAj5602CoQkVF4SE2dWXvAEYWTLvr6tA-r4L6UXDHTbn6jDQdQo70Vw/exec';
 let trackerState='visited',lastTrackerSend=0;
 let trackerSessionId=sessionStorage.getItem('piggy_tracker_sid');
 if(!trackerSessionId){const bytes=new Uint8Array(18);crypto.getRandomValues(bytes);trackerSessionId=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');sessionStorage.setItem('piggy_tracker_sid',trackerSessionId)}
