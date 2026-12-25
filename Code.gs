@@ -4,6 +4,8 @@
  * Stores anonymous tab-session IDs only; no names, emails, IP addresses or answers.
  */
 const SHEET_NAME = 'Student activity';
+const VISIT_LOG_NAME = 'Visit log';
+const VISIT_HEADERS = ['Visit time', 'Session ID'];
 const HEADERS = ['Session ID', 'First visit', 'Last active', 'State', 'Current stage', 'Stage name', 'Points', 'Completed stages'];
 
 function setupTracker() {
@@ -33,6 +35,7 @@ function doPost(e) {
       return jsonOutput({ ok: false, error: 'Invalid activity record.' });
     }
     const sh = getSheet_();
+    const visitLog = getVisitLog_();
     const lock = LockService.getScriptLock();
     lock.waitLock(10000);
     try {
@@ -53,6 +56,7 @@ function doPost(e) {
         sh.getRange(rowNo, 1, 1, HEADERS.length).setValues([row]);
       } else {
         sh.appendRow(row);
+        visitLog.appendRow([now, id]);
       }
     } finally {
       lock.releaseLock();
@@ -65,6 +69,10 @@ function doPost(e) {
 
 function doGet(e) {
   const p = (e && e.parameter) || {};
+  if (p.action === 'publicStats') {
+    const callback = /^[a-zA-Z_$][0-9a-zA-Z_$]*$/.test(p.callback || '') ? p.callback : '';
+    return output_(getPublicStats_(), callback);
+  }
   if (p.action !== 'stats') return jsonOutput({ ok: true, service: 'Piggy Review activity tracker' });
   const callback = /^[a-zA-Z_$][0-9a-zA-Z_$]*$/.test(p.callback || '') ? p.callback : '';
   const suppliedPin = String(p.pin || '');
@@ -99,6 +107,42 @@ function doGet(e) {
     sessions: rows
   };
   return output_(result, callback);
+}
+
+function getVisitLog_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(VISIT_LOG_NAME);
+  if (!sh) {
+    sh = ss.insertSheet(VISIT_LOG_NAME);
+    sh.appendRow(VISIT_HEADERS);
+    sh.setFrozenRows(1);
+    sh.getRange(1, 1, 1, VISIT_HEADERS.length).setFontWeight('bold');
+    sh.autoResizeColumns(1, VISIT_HEADERS.length);
+  }
+  return sh;
+}
+
+function getPublicStats_() {
+  const sh = getVisitLog_();
+  const values = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, 1).getValues().flat() : [];
+  const tz = 'Asia/Ho_Chi_Minh';
+  const now = new Date();
+  const todayKey = Utilities.formatDate(now, tz, 'yyyy-MM-dd');
+  const yesterdayKey = Utilities.formatDate(new Date(now.getTime() - 86400000), tz, 'yyyy-MM-dd');
+  const monthKey = Utilities.formatDate(now, tz, 'yyyy-MM');
+  const yearKey = Utilities.formatDate(now, tz, 'yyyy');
+  let today = 0, yesterday = 0, month = 0, year = 0;
+  values.forEach(value => {
+    if (!(value instanceof Date)) return;
+    const day = Utilities.formatDate(value, tz, 'yyyy-MM-dd');
+    const mon = Utilities.formatDate(value, tz, 'yyyy-MM');
+    const yr = Utilities.formatDate(value, tz, 'yyyy');
+    if (day === todayKey) today++;
+    if (day === yesterdayKey) yesterday++;
+    if (mon === monthKey) month++;
+    if (yr === yearKey) year++;
+  });
+  return { ok: true, today, yesterday, month, year, updatedAt: now.toISOString() };
 }
 
 function getSheet_() {
