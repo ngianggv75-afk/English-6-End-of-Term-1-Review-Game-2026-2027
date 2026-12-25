@@ -84,7 +84,6 @@ footer{text-align:center;color:#718096;font-size:12px;margin:24px 0;display:flex
  <div class="counter-row"><span>Hôm nay :</span><strong id="counterToday">—</strong></div>
  <div class="counter-row"><span>Hôm qua :</span><strong id="counterYesterday">—</strong></div>
  <div class="counter-row"><span>Tháng này :</span><strong id="counterMonth">—</strong></div>
- <div class="counter-row"><span>Năm 2026 :</span><strong id="counterYear">—</strong></div>
 </section>
 <footer><span>Made for Grade 6 English learners · No personal information is collected.</span><img src="./LogoZang.png" alt="Mr. Giang logo"><span>Designed by Mr. Giang.</span><button class="teacher-access" id="teacherAccessBtn" type="button">Teacher dashboard</button></footer>
 </main>
@@ -204,7 +203,6 @@ function loadPublicCounter(){
   $('counterToday').textContent=Number(data.today||0).toLocaleString('vi-VN');
   $('counterYesterday').textContent=Number(data.yesterday||0).toLocaleString('vi-VN');
   $('counterMonth').textContent=Number(data.month||0).toLocaleString('vi-VN');
-  $('counterYear').textContent=Number(data.year||0).toLocaleString('vi-VN');
  };
  const script=document.createElement('script');script.src=TRACKER_ENDPOINT+'?action=publicStats&callback='+callback+'&_='+Date.now();script.onerror=()=>delete window[callback];document.body.appendChild(script);
 }
