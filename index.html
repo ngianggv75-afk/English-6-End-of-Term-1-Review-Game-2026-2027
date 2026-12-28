@@ -45,6 +45,25 @@ footer{text-align:center;color:#718096;font-size:12px;margin:24px 0;display:flex
 .teacher-access{background:transparent;color:#718096;text-decoration:underline;font-size:11px;padding:5px}.dashboard-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.dashboard-metric{background:#f2f8f9;border-radius:12px;padding:12px}.dashboard-metric b{display:block;font-size:24px;color:#087f8c}.table-wrap{overflow-x:auto}.activity-table{width:100%;border-collapse:collapse;font-size:13px;min-width:680px}.activity-table th,.activity-table td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}.activity-table th{background:#f2f8f9;color:#28505a}.dashboard-note{color:var(--muted);font-size:12px;line-height:1.5}@media(max-width:650px){.dashboard-metrics{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:800px){.stages{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.pigbox{min-height:120px}.mini-grid{grid-template-columns:1fr}}
 @media(max-width:430px){header{padding:13px 16px}.wrap{margin:15px auto}.panel,.hero{padding:17px}.stages{gap:9px}.stage{min-height:110px;padding:12px}.question{font-size:17px}}
+
+/* Stage 11 speaking examination room */
+.exam-timerbar{display:flex;align-items:center;justify-content:space-between;background:#eaf7f7;border:1px solid #cce7e7;border-radius:12px;padding:10px 14px;margin:12px 0;color:#176b72;font-weight:800}
+.exam-timerbar strong{font-size:24px;font-variant-numeric:tabular-nums}
+.exam-scene{border:1px solid #dbe8e8;border-radius:16px;overflow:hidden;background:#fff;margin:14px 0}
+.exam-scene svg{display:block;width:100%;height:auto}
+.speaker-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.speaker-card{background:#f6fafb;border:1px solid #dce9eb;border-radius:16px;padding:10px;text-align:center;min-width:0}
+.speaker-avatar{width:100%;max-width:140px;margin:auto}
+.speaker-avatar svg{width:100%;height:auto;display:block}
+.speaker-name{font-weight:800;font-size:14px}
+.speaker-caption{font-size:12px;color:#67818a}
+.speaker-card.speaking{border:2px solid #18a18c;background:#e9fbf5;box-shadow:0 0 0 4px #18a18c20}
+.speaker-card.speaking .mouth{animation:talkMouth .16s ease-in-out infinite alternate;transform-origin:center}
+@keyframes talkMouth{from{ry:2px;transform:scaleY(.55)}to{ry:7px;transform:scaleY(1.8)}}
+.teacher-question{font-size:18px;font-weight:700;color:#174e61}
+.answer-choice{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer}
+.answer-choice.selected{border-color:var(--teal);background:#eaf9f7}
+@media(max-width:520px){.speaker-row{gap:7px}.speaker-card{padding:7px}.speaker-name{font-size:12px}.speaker-avatar{max-width:110px}.exam-timerbar strong{font-size:21px}}
 </style>
 </head>
 <body>
@@ -202,8 +221,9 @@ const speaking=[
 ];
 
 stages.push(['Speaking Test Simulator','Chặng 11 · Spin & Speak']);
+
 const speakingExamSets=[
-{title:'ĐỀ NÓI SỐ 01 – OUR TET HOLIDAY',scene:'Gia đình Việt Nam chuẩn bị đón Tết trong phòng khách.',q:[
+{title:'ĐỀ NÓI SỐ 01 – OUR TET HOLIDAY',scene:'Gia đình Việt Nam chuẩn bị đón Tết trong phòng khách.',picture:'tet',q:[
 ['How many people are there in the living room?','There are four people.','There are four people in the living room: a father, a mother, a boy and a girl.'],
 ['What flowers can you see on the table?','Pink peach blossoms.','I can see pink peach blossoms in a vase on the table.'],
 ['What is the father doing?','He is hanging red lanterns.','The father is hanging red lanterns near the window.'],
@@ -212,7 +232,7 @@ const speakingExamSets=[
 ['Name two places near your house.','A school and a market.','Near my house, there is a big school and a local market.'],
 ['Which natural wonder in Viet Nam do you want to visit? Why?','I want to visit Ha Long Bay. It is beautiful.','I want to visit Ha Long Bay because it has clear blue water and amazing islands.'],
 ['Tell me one must/mustn’t rule for visitors.','Visitors mustn’t drop litter.','Visitors must keep the place clean and mustn’t drop litter.']]},
-{title:'ĐỀ NÓI SỐ 02 – NATURAL WONDERS OF VIET NAM',scene:'Cô giáo và ba học sinh đi dã ngoại trong khu rừng xanh gần thác nước.',q:[
+{title:'ĐỀ NÓI SỐ 02 – NATURAL WONDERS OF VIET NAM',scene:'Cô giáo và ba học sinh đi dã ngoại trong khu rừng xanh gần thác nước.',picture:'waterfall',q:[
 ['Where are the teacher and the students?','Near a waterfall.','The teacher and three students are walking in a green forest near a blue waterfall.'],
 ['What are the students wearing?','Backpacks and sun hats.','They are wearing colourful backpacks and sun hats.'],
 ['What is the boy in front holding?','A compass.','The boy in front is holding a small compass in his hand.'],
@@ -220,27 +240,60 @@ const speakingExamSets=[
 ['What do you usually do with your family before Tet?','We clean our house.','Before Tet, my family cleans our house and decorates it with pink peach blossoms.'],
 ['What traditional food do you like eating at Tet?','I like banh chung.','I like eating banh chung and fresh fruit at Tet.'],
 ['Name one thing children should do and one thing they shouldn’t do at Tet.','They should help their parents. They shouldn’t fight.','Children should wish their grandparents good health, and they shouldn’t break things.'],
-['Compare your neighbourhood with a big city.','My neighbourhood is quieter.','My neighbourhood is quieter, cleaner, and cheaper than a big city.']] }
+['Compare your neighbourhood with a big city.','My neighbourhood is quieter.','My neighbourhood is quieter, cleaner, and cheaper than a big city.']]}
 ];
-let speakingExamSelected=-1,speakingExamIndex=-1,speakingWheelBusy=false;
-function speakExamLine(line){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(line);u.lang='en-US';u.rate=.88;speechSynthesis.speak(u)}
+let speakingExamSelected=-1,speakingExamIndex=-1,speakingWheelBusy=false,speakingExamStart=0,speakingTimer=null,speakingElapsed=0;
+function scenePicture(kind){
+ if(kind==='tet')return '<svg viewBox="0 0 640 270" role="img" aria-label="Vietnamese family preparing for Tet"><rect width="640" height="270" rx="18" fill="#fff0df"/><rect y="190" width="640" height="80" fill="#d9a77b"/><rect x="42" y="28" width="160" height="132" rx="8" fill="#bce7f1" stroke="#9b6546" stroke-width="9"/><path d="M122 30v128M44 94h156" stroke="#fff" stroke-width="8"/><rect x="470" y="30" width="105" height="110" rx="8" fill="#e6f5fa" stroke="#9b6546" stroke-width="8"/><path d="M522 30v110" stroke="#fff" stroke-width="7"/><path d="M80 40q30-35 60 0m-48 6q26-28 50 0" fill="none" stroke="#d95b70" stroke-width="5"/><rect x="245" y="145" width="160" height="17" rx="6" fill="#8c5539"/><path d="M270 162v65m110-65v65" stroke="#8c5539" stroke-width="10"/><rect x="304" y="104" width="45" height="41" rx="6" fill="#c62e35"/><path d="M326 104v-20m-10 20h20" stroke="#e6bd4e" stroke-width="4"/><g fill="#ed7896"><circle cx="305" cy="95" r="9"/><circle cx="325" cy="78" r="9"/><circle cx="346" cy="95" r="9"/><circle cx="325" cy="112" r="9"/></g><path d="M540 143v-56m0 12q-24-35-43-16m43 20q25-39 44-19" stroke="#8d633a" stroke-width="5" fill="none"/><g fill="#ef9c38"><circle cx="498" cy="82" r="8"/><circle cx="584" cy="80" r="8"/><circle cx="540" cy="66" r="8"/></g><g><circle cx="225" cy="105" r="22" fill="#f2c29b"/><path d="M202 101q3-35 43-20l9 22-12-8-8-14-20 15z" fill="#3d2a26"/><path d="M199 132q26-19 52 0l8 59h-68z" fill="#4c8db6"/><circle cx="420" cy="111" r="20" fill="#f2c29b"/><path d="M400 106q2-31 39-17l8 20-12-9-12-13-18 16z" fill="#352722"/><path d="M394 137q25-18 50 0l7 54h-64z" fill="#dc6e82"/></g><text x="320" y="253" text-anchor="middle" font-size="16" font-weight="bold" fill="#784a38">HAPPY TET – FAMILY PREPARATIONS</text></svg>';
+ return '<svg viewBox="0 0 640 270" role="img" aria-label="Teacher and students exploring a waterfall"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#bce9fa"/><stop offset="1" stop-color="#e7f8ed"/></linearGradient></defs><rect width="640" height="270" rx="18" fill="url(#sky)"/><path d="M0 170L105 35l112 130 92-123 110 132 92-112 129 123v85H0z" fill="#4d956c"/><path d="M220 80q70 15 55 90l-20 60h110l-24-60q-10-74 52-91-55-25-88 5-37-34-85-4" fill="#d8f4fa"/><path d="M255 165q45 24 94 0l18 65H235z" fill="#4ca9c6"/><path d="M0 220q130-40 250 0t390-5v55H0z" fill="#388c63"/><g fill="#286d4b"><circle cx="52" cy="85" r="43"/><circle cx="105" cy="72" r="51"/><circle cx="565" cy="78" r="58"/><circle cx="610" cy="112" r="45"/></g><g><circle cx="155" cy="134" r="17" fill="#f0bd98"/><path d="M137 128q8-26 33-12l7 17-20-8z" fill="#47312c"/><path d="M136 153h39l8 53h-56z" fill="#e87991"/><path d="M142 205l-7 25m31-25 7 25" stroke="#374b66" stroke-width="8"/><circle cx="235" cy="151" r="14" fill="#e8b58d"/><path d="M221 145q5-22 29-10l6 15-17-9z" fill="#322821"/><path d="M217 169h36l8 42h-51z" fill="#4d9ac4"/><path d="M225 211l-5 22m25-22 5 22" stroke="#344b5a" stroke-width="7"/><circle cx="315" cy="157" r="14" fill="#efc19b"/><path d="M301 150q6-21 27-8l6 15-18-8z" fill="#3b2925"/><path d="M298 174h36l7 38h-51z" fill="#e5b84c"/><path d="M307 211l-4 22m23-22 5 22" stroke="#344b5a" stroke-width="7"/><circle cx="405" cy="142" r="17" fill="#f0c09a"/><path d="M388 137q7-25 33-10l6 18-19-9z" fill="#342722"/><path d="M385 162h42l9 48h-60z" fill="#5079aa"/><path d="M395 209l-5 24m29-24 6 24" stroke="#344b5a" stroke-width="8"/></g><text x="320" y="254" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">EXPLORE AND PROTECT NATURE</text></svg>';
+}
+function speakingCharacter(role,gender){
+ const teacher=role==='teacher';
+ return '<div class="speaker-card '+role+'" id="'+role+'Card"><div class="speaker-avatar"><svg viewBox="0 0 150 160" role="img" aria-label="'+(teacher?'Female English teacher':'Student')+'"><ellipse cx="75" cy="151" rx="52" ry="8" fill="#d7e4e8"/><path d="M27 151q4-52 48-52t48 52" fill="'+(teacher?'#4e83b5':'#38a58e')+'"/><path d="M53 103l22 24 22-24" fill="#fff"/><rect x="65" y="83" width="20" height="24" rx="8" fill="#efbd98"/><ellipse cx="75" cy="57" rx="36" ry="42" fill="#f2c29d"/><path d="'+(teacher?'M39 63q-15-65 38-62 48 1 37 70l-12-25-7-28q-25 20-52 12z':'M39 58q-7-48 36-49 43 1 38 50l-12-23-6-14q-20 16-48 12z')+'" fill="'+(teacher?'#382722':'#2e2926')+'"/><path d="M58 59h8m26 0h-8" stroke="#46332d" stroke-width="4" stroke-linecap="round"/><path d="M66 78q9 7 18 0" stroke="#a94e55" stroke-width="2" fill="none"/><ellipse class="mouth" cx="75" cy="71" rx="5" ry="2" fill="#813c42"/>'+(teacher?'<path d="M49 42q26-22 52 0" fill="none" stroke="#382722" stroke-width="5"/>':'<path d="M45 35q-8-20 9-28" stroke="#2e2926" stroke-width="8" fill="none"/>')+'</svg></div><div class="speaker-name">'+(teacher?'👩‍🏫 Ms. Anna · Teacher':'🧑‍🎓 Student')+'</div><div class="speaker-caption" id="'+role+'Caption">'+(teacher?'Examiner':'Candidate')+'</div></div>';
+}
+function getVoice(gender){
+ const voices=window.speechSynthesis?.getVoices?.()||[];
+ const en=voices.filter(v=>/^en(-|_)/i.test(v.lang));
+ const femaleHints=/female|samantha|victoria|karen|zira|aria|jenny|susan|google us english/i;
+ const maleHints=/male|david|mark|guy|christopher|eric|alex/i;
+ let v=gender==='female'?en.find(x=>femaleHints.test(x.name)):en.find(x=>maleHints.test(x.name));
+ return v||en.find(x=>x.lang.toLowerCase().startsWith('en-us'))||en[0]||null;
+}
+function speakExamLine(line,role='teacher'){
+ if(!('speechSynthesis'in window))return;
+ speechSynthesis.cancel();
+ const card=$(role+'Card'),caption=$(role+'Caption');
+ if(card)card.classList.add('speaking');
+ if(caption)caption.textContent=role==='teacher'?'Speaking…':'Answering…';
+ const u=new SpeechSynthesisUtterance(line);u.lang='en-US';u.rate=role==='teacher'?.88:.91;u.pitch=role==='teacher'?1.12:1.02;
+ const voice=getVoice(role==='teacher'?'female':'male');if(voice)u.voice=voice;
+ u.onend=u.onerror=()=>{if(card)card.classList.remove('speaking');if(caption)caption.textContent=role==='teacher'?'Examiner':'Candidate'};
+ speechSynthesis.speak(u);
+}
+function stopSpeakingTimer(){if(speakingTimer){clearInterval(speakingTimer);speakingTimer=null}}
+function startSpeakingTimer(){
+ stopSpeakingTimer();speakingExamStart=Date.now();speakingElapsed=0;
+ const tick=()=>{speakingElapsed=Math.floor((Date.now()-speakingExamStart)/1000);const el=$('examTimer');if(el){const m=String(Math.floor(speakingElapsed/60)).padStart(2,'0'),sec=String(speakingElapsed%60).padStart(2,'0');el.textContent=m+':'+sec}};
+ tick();speakingTimer=setInterval(tick,1000);
+}
 function showSpeakingExam(){
- const p=$('practicePanel');p.classList.remove('hidden');
- p.innerHTML='<div class="topline"><span class="tag">STAGE 11 · SPEAKING TEST</span><span class="pill">Spin & Speak</span></div><h2>🎤 Speaking Test Simulator</h2><p class="lead">Nhấn nút quay số để bốc thăm ngẫu nhiên Đề 01 hoặc Đề 02. Khi vòng quay dừng, em mới được vào phòng thi.</p><div class="wheel-pointer">▼</div><div class="spin-wheel" id="speakingWheel"><span class="wheel-one">ĐỀ 01</span><span class="wheel-two">ĐỀ 02</span></div><div class="actions" style="justify-content:center"><button class="primary" id="spinSpeakingBtn">🎲 QUAY SỐ CHỌN ĐỀ</button></div><div id="wheelResult" class="feedback hidden"></div><div id="enterSpeakingExam" class="actions" style="justify-content:center"></div><p class="lead">Opening → 4 câu Picture Talk → 4 câu About You → Closing. Thời lượng dự kiến 3–5 phút.</p>';
- $('spinSpeakingBtn').onclick=()=>{if(speakingWheelBusy)return;speakingWheelBusy=true;speakingExamSelected=Math.floor(Math.random()*2);const a=360*5+(speakingExamSelected===0?270:90)+(Math.random()*16-8);$('speakingWheel').style.transform='rotate('+a+'deg)';$('spinSpeakingBtn').disabled=true;$('wheelResult').classList.add('hidden');$('enterSpeakingExam').innerHTML='';setTimeout(()=>{speakingWheelBusy=false;$('wheelResult').className='feedback good';$('wheelResult').innerHTML='<strong>🎉 Kết quả: '+speakingExamSets[speakingExamSelected].title+'</strong> Em đã bốc thăm được đề thi.';$('enterSpeakingExam').innerHTML='<button class="primary" id="enterExamBtn">🚪 VÀO PHÒNG THI</button>';$('enterExamBtn').onclick=startSpeakingExam;$('spinSpeakingBtn').disabled=false;$('spinSpeakingBtn').textContent='↻ QUAY LẠI';},3700)};
+ stopSpeakingTimer();const p=$('practicePanel');p.classList.remove('hidden');
+ p.innerHTML='<div class="topline"><span class="tag">STAGE 11 · SPEAKING TEST</span><span class="pill">Spin & Speak</span></div><h2>🎤 Speaking Test Simulator</h2><p class="lead">Học sinh quay số để chọn ngẫu nhiên một trong hai đề. Sau đó vào phòng thi, nghe cô giáo hỏi và chọn câu trả lời để nhân vật học sinh nói thành tiếng.</p><div class="wheel-pointer">▼</div><div class="spin-wheel" id="speakingWheel"><span class="wheel-one">ĐỀ 01</span><span class="wheel-two">ĐỀ 02</span></div><div class="actions" style="justify-content:center"><button class="primary" id="spinSpeakingBtn">🎲 QUAY SỐ CHỌN ĐỀ</button></div><div id="wheelResult" class="feedback hidden"></div><div id="enterSpeakingExam" class="actions" style="justify-content:center"></div><p class="lead">Opening → Picture Talk → About You → Closing. Thời gian gợi ý: 3–5 phút.</p>';
+ $('spinSpeakingBtn').onclick=()=>{if(speakingWheelBusy)return;speakingWheelBusy=true;speakingExamSelected=Math.floor(Math.random()*2);const a=360*5+(speakingExamSelected===0?270:90)+(Math.random()*16-8);$('speakingWheel').style.transform='rotate('+a+'deg)';$('spinSpeakingBtn').disabled=true;$('wheelResult').classList.add('hidden');$('enterSpeakingExam').innerHTML='';setTimeout(()=>{speakingWheelBusy=false;$('wheelResult').className='feedback good';$('wheelResult').innerHTML='<strong>🎉 Kết quả: '+speakingExamSets[speakingExamSelected].title+'</strong><p>Em đã bốc thăm được đề thi. Nhấn nút bên dưới để bắt đầu.</p>';$('enterSpeakingExam').innerHTML='<button class="primary" id="enterExamBtn">🚪 VÀO PHÒNG THI</button>';$('enterExamBtn').onclick=startSpeakingExam;$('spinSpeakingBtn').disabled=false;$('spinSpeakingBtn').textContent='↻ QUAY LẠI';},3700)};
 }
-function startSpeakingExam(){speakingExamIndex=-1;renderSpeakingExam()}
+function startSpeakingExam(){speakingExamIndex=-1;renderSpeakingExam();startSpeakingTimer()}
 function renderSpeakingExam(){
- const p=$('practicePanel'),d=speakingExamSets[speakingExamSelected];let t='',h='<div class="topline"><span class="tag">STAGE 11 · '+(speakingExamSelected===0?'ĐỀ 01':'ĐỀ 02')+'</span><span class="pill">'+(speakingExamIndex===-1?'Opening':speakingExamIndex<4?'Phase 1 · Picture Talk':speakingExamIndex<8?'Phase 2 · About You':'Closing')+'</span></div><h2>🎓 '+d.title+'</h2>';
- if(speakingExamIndex===-1){t='Hello! Nice to see you. What’s your name? How are you today?';h+='<div class="model"><b>EXAMINER</b><p>'+t+'</p></div><button class="answer-choice">A – Hello teacher. My name is … I’m fine, thank you.</button><button class="answer-choice">B – Hello, teacher. My name is … I’m very well, thank you. I’m ready for the speaking test.</button>';}
- else if(speakingExamIndex<8){const q=d.q[speakingExamIndex];t=q[0];h+='<div class="model"><b>EXAMINER · '+(speakingExamIndex<4?'PHASE 1 – PICTURE TALK':'PHASE 2 – ABOUT YOU')+'</b><p>'+t+'</p></div><div class="exam-question"><b>STUDENT – Choose your answer</b><button class="answer-choice">A – '+q[1]+'</button><button class="answer-choice">B – '+q[2]+'</button></div>';}
- else{t='Thank you very much! You did a good job today. Goodbye!';h+='<div class="model"><b>EXAMINER – CLOSING</b><p>'+t+'</p></div><button class="answer-choice">A – Thank you, teacher. Goodbye!</button><button class="answer-choice">B – Thank you very much, teacher. I enjoyed the speaking test. Goodbye!</button>';}
- h+='<div class="actions"><button class="secondary" id="hearTeacher">🔊 Nghe giáo viên</button><button class="primary" id="nextExamStep" disabled>'+(speakingExamIndex===8?'Hoàn thành bài thi ✓':'Tiếp tục →')+'</button></div><p class="lead">A là câu trả lời cơ bản; B là câu trả lời mở rộng. Cả hai đều được chấp nhận nếu đúng trọng tâm.</p>';p.innerHTML=h;
- p.querySelectorAll('.answer-choice').forEach(b=>b.onclick=()=>{p.querySelectorAll('.answer-choice').forEach(x=>x.classList.toggle('selected',x===b));$('nextExamStep').disabled=false;speakExamLine(b.textContent.replace(/^A – |^B – /,''))});
- $('hearTeacher').onclick=()=>speakExamLine(t);
- $('nextExamStep').onclick=()=>{if(speakingExamIndex===8){completed.add(10);unlocked=10;renderStages();trackerPing(completed.size>=11?'completed':'playing',true);p.innerHTML='<div class="feedback good"><h2>🎉 Speaking test completed!</h2><p>Em đã hoàn thành '+d.title+'.</p></div><button class="primary" id="spinAgain">Quay số thi lại</button>';$('spinAgain').onclick=showSpeakingExam;}else{speakingExamIndex++;renderSpeakingExam()}};
+ const p=$('practicePanel'),d=speakingExamSets[speakingExamSelected];let t='',h='<div class="topline"><span class="tag">STAGE 11 · '+(speakingExamSelected===0?'ĐỀ 01':'ĐỀ 02')+'</span><span class="pill">'+(speakingExamIndex===-1?'Opening':speakingExamIndex<4?'Phase 1 · Picture Talk':speakingExamIndex<8?'Phase 2 · About You':'Closing')+'</span></div><div class="exam-timerbar"><span>⏱ THỜI GIAN LÀM BÀI</span><strong id="examTimer">00:00</strong></div><h2>🎓 '+d.title+'</h2>';
+ h+='<div class="exam-scene">'+scenePicture(d.picture)+'</div><div class="speaker-row">'+speakingCharacter('teacher','female')+speakingCharacter('student','male')+'</div>';
+ if(speakingExamIndex===-1){t='Hello! Nice to see you. What’s your name? How are you today?';h+='<div class="model"><b>👩‍🏫 EXAMINER · OPENING</b><p>'+t+'</p></div><div class="exam-question"><b>🧑‍🎓 STUDENT – Choose your response</b><button class="answer-choice" data-role="student" data-answer="A">A – Hello teacher. My name is … I’m fine, thank you.</button><button class="answer-choice" data-role="student" data-answer="B">B – Hello, teacher. My name is … I’m very well, thank you. I’m ready for the speaking test.</button></div>';}
+ else if(speakingExamIndex<8){const q=d.q[speakingExamIndex];t=q[0];h+='<div class="exam-question"><b>👩‍🏫 TEACHER · '+(speakingExamIndex<4?'PHASE 1 – PICTURE TALK':'PHASE 2 – ABOUT YOU')+'</b><p class="teacher-question">'+t+'</p><button class="secondary" id="listenQuestionBtn">🔊 Nghe cô giáo hỏi</button></div><div class="exam-question"><b>🧑‍🎓 STUDENT – Choose your answer</b><button class="answer-choice" data-role="student" data-answer="A">A – '+q[1]+'</button><button class="answer-choice" data-role="student" data-answer="B">B – '+q[2]+'</button></div>';}
+ else{t='Thank you very much! You did a good job today. Goodbye!';h+='<div class="model"><b>👩‍🏫 EXAMINER – CLOSING</b><p>'+t+'</p></div><div class="exam-question"><b>🧑‍🎓 STUDENT</b><button class="answer-choice" data-role="student" data-answer="A">A – Thank you, teacher. Goodbye!</button><button class="answer-choice" data-role="student" data-answer="B">B – Thank you very much, teacher. I enjoyed the speaking test. Goodbye!</button></div>';}
+ h+='<div class="actions"><button class="secondary" id="hearTeacher">🔊 Cô giáo đọc câu hỏi</button><button class="primary" id="nextExamStep" disabled>'+(speakingExamIndex===8?'Hoàn thành bài thi ✓':'Tiếp tục →')+'</button></div><p class="lead">A là câu trả lời cơ bản; B là câu trả lời mở rộng. Khi chọn, học sinh sẽ nghe nhân vật đọc câu trả lời bằng tiếng Anh.</p>';p.innerHTML=h;
+ p.querySelectorAll('.answer-choice').forEach(b=>b.onclick=()=>{p.querySelectorAll('.answer-choice').forEach(x=>x.classList.toggle('selected',x===b));$('nextExamStep').disabled=false;speakExamLine(b.textContent.replace(/^A – |^B – /,''),'student')});
+ $('hearTeacher').onclick=()=>speakExamLine(t,'teacher');if($('listenQuestionBtn'))$('listenQuestionBtn').onclick=()=>speakExamLine(t,'teacher');
+ if(speakingExamIndex===-1)setTimeout(()=>speakExamLine(t,'teacher'),450);
+ $('nextExamStep').onclick=()=>{if(speakingExamIndex===8){stopSpeakingTimer();speechSynthesis.cancel();completed.add(10);unlocked=10;renderStages();trackerPing(completed.size>=11?'completed':'playing',true);const mm=String(Math.floor(speakingElapsed/60)).padStart(2,'0'),ss=String(speakingElapsed%60).padStart(2,'0');p.innerHTML='<div class="feedback good"><h2>🎉 Speaking test completed!</h2><p>Em đã hoàn thành '+d.title+'.</p><p>⏱ Thời gian: <strong>'+mm+':'+ss+'</strong></p></div><div class="actions"><button class="primary" id="spinAgain">Quay số thi lại</button><button class="secondary" id="backStages">← Danh sách chặng</button></div>';$('spinAgain').onclick=showSpeakingExam;$('backStages').onclick=()=>{p.classList.add('hidden');$('stageGrid5').scrollIntoView({behavior:'smooth'})}}else{speakingExamIndex++;renderSpeakingExam()}};
 }
-
 let currentStage=0, currentIndex=0, stageCorrect=0, totalPoints=0, answered=false, completed=new Set(), unlocked=10, wrongAudio=0;
 let activeStageQuestions=[];
 const $=id=>document.getElementById(id);
