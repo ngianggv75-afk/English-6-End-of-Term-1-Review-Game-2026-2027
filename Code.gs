@@ -44,9 +44,9 @@ function doPost(e) {
       const ids = lastRow > 1 ? sh.getRange(2, 1, lastRow - 1, 1).getValues().flat() : [];
       const found = ids.indexOf(id);
       const now = new Date();
-      const stage = Math.max(0, Math.min(10, Number(data.stage) || 0));
+      const stage = Math.max(0, Math.min(11, Number(data.stage) || 0));
       const points = Math.max(0, Math.min(100000, Number(data.points) || 0));
-      const completed = Math.max(0, Math.min(10, Number(data.completed) || 0));
+      const completed = Math.max(0, Math.min(11, Number(data.completed) || 0));
       const state = ['visited', 'playing', 'completed'].includes(data.state) ? data.state : 'visited';
       const row = [id, now, now, state, stage, String(data.stageName || '').slice(0, 80), points, completed];
       if (found >= 0) {
@@ -103,7 +103,7 @@ function doGet(e) {
     visits: rows.length,
     active: active.length,
     playing: active.filter(r => r.state === 'playing').length,
-    completed: rows.filter(r => r.completed >= 10 || r.state === 'completed').length,
+    completed: rows.filter(r => r.completed >= 11 || r.state === 'completed').length,
     sessions: rows
   };
   return output_(result, callback);
