@@ -50,16 +50,16 @@ footer{text-align:center;color:#718096;font-size:12px;margin:24px 0;display:flex
 .exam-timerbar{display:flex;align-items:center;justify-content:space-between;background:#eaf7f7;border:1px solid #cce7e7;border-radius:12px;padding:10px 14px;margin:12px 0;color:#176b72;font-weight:800}
 .exam-timerbar strong{font-size:24px;font-variant-numeric:tabular-nums}
 .exam-scene{border:1px solid #dbe8e8;border-radius:16px;overflow:hidden;background:#fff;margin:14px 0}
-.exam-scene svg{display:block;width:100%;height:auto}
+.exam-scene svg{display:block;width:100%;height:auto;filter:saturate(1.22) contrast(1.03)}
 .speaker-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
 .speaker-card{background:#f6fafb;border:1px solid #dce9eb;border-radius:16px;padding:10px;text-align:center;min-width:0}
 .speaker-avatar{width:100%;max-width:140px;margin:auto}
-.speaker-avatar svg{width:100%;height:auto;display:block}
+.speaker-avatar svg{width:100%;height:auto;display:block;filter:drop-shadow(0 5px 5px #21495a22) saturate(1.16)}
 .speaker-name{font-weight:800;font-size:14px}
 .speaker-caption{font-size:12px;color:#67818a}
 .speaker-card.speaking{border:2px solid #18a18c;background:#e9fbf5;box-shadow:0 0 0 4px #18a18c20}
-.speaker-card.speaking .mouth{animation:talkMouth .16s ease-in-out infinite alternate;transform-origin:center}
-@keyframes talkMouth{from{ry:2px;transform:scaleY(.55)}to{ry:7px;transform:scaleY(1.8)}}
+.speaker-card.speaking .mouth{animation:talkMouth .13s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center;fill:#5b1725}
+@keyframes talkMouth{from{transform:scaleY(.65)}to{transform:scaleY(3.2)}}
 .teacher-question{font-size:18px;font-weight:700;color:#174e61}
 .answer-choice{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer}
 .answer-choice.selected{border-color:var(--teal);background:#eaf9f7}
@@ -249,7 +249,7 @@ function scenePicture(kind){
 }
 function speakingCharacter(role,gender){
  const teacher=role==='teacher';
- return '<div class="speaker-card '+role+'" id="'+role+'Card"><div class="speaker-avatar"><svg viewBox="0 0 150 160" role="img" aria-label="'+(teacher?'Female English teacher':'Student')+'"><ellipse cx="75" cy="151" rx="52" ry="8" fill="#d7e4e8"/><path d="M27 151q4-52 48-52t48 52" fill="'+(teacher?'#4e83b5':'#38a58e')+'"/><path d="M53 103l22 24 22-24" fill="#fff"/><rect x="65" y="83" width="20" height="24" rx="8" fill="#efbd98"/><ellipse cx="75" cy="57" rx="36" ry="42" fill="#f2c29d"/><path d="'+(teacher?'M39 63q-15-65 38-62 48 1 37 70l-12-25-7-28q-25 20-52 12z':'M39 58q-7-48 36-49 43 1 38 50l-12-23-6-14q-20 16-48 12z')+'" fill="'+(teacher?'#382722':'#2e2926')+'"/><path d="M58 59h8m26 0h-8" stroke="#46332d" stroke-width="4" stroke-linecap="round"/><path d="M66 78q9 7 18 0" stroke="#a94e55" stroke-width="2" fill="none"/><ellipse class="mouth" cx="75" cy="71" rx="5" ry="2" fill="#813c42"/>'+(teacher?'<path d="M49 42q26-22 52 0" fill="none" stroke="#382722" stroke-width="5"/>':'<path d="M45 35q-8-20 9-28" stroke="#2e2926" stroke-width="8" fill="none"/>')+'</svg></div><div class="speaker-name">'+(teacher?'👩‍🏫 Ms. Anna · Teacher':'🧑‍🎓 Student')+'</div><div class="speaker-caption" id="'+role+'Caption">'+(teacher?'Examiner':'Candidate')+'</div></div>';
+ return '<div class="speaker-card '+role+'" id="'+role+'Card"><div class="speaker-avatar"><svg viewBox="0 0 150 160" role="img" aria-label="'+(teacher?'Female English teacher':'Student')+'"><ellipse cx="75" cy="151" rx="52" ry="8" fill="#d7e4e8"/><path d="M27 151q4-52 48-52t48 52" fill="'+(teacher?'#4e83b5':'#38a58e')+'"/><path d="M53 103l22 24 22-24" fill="#fff"/><rect x="65" y="83" width="20" height="24" rx="8" fill="#efbd98"/><ellipse cx="75" cy="57" rx="36" ry="42" fill="#f2c29d"/><path d="'+(teacher?'M39 63q-15-65 38-62 48 1 37 70l-12-25-7-28q-25 20-52 12z':'M39 58q-7-48 36-49 43 1 38 50l-12-23-6-14q-20 16-48 12z')+'" fill="'+(teacher?'#382722':'#2e2926')+'"/><path d="M58 59h8m26 0h-8" stroke="#46332d" stroke-width="4" stroke-linecap="round"/><ellipse cx="75" cy="72" rx="2.8" ry="2" fill="#d99573"/><path d="M66 84q9 8 18 0" stroke="#a94e55" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse class="mouth" cx="75" cy="85" rx="6.5" ry="2.2" fill="#813c42"/>'+(teacher?'<path d="M49 42q26-22 52 0" fill="none" stroke="#382722" stroke-width="5"/>':'<path d="M45 35q-8-20 9-28" stroke="#2e2926" stroke-width="8" fill="none"/>')+'</svg></div><div class="speaker-name">'+(teacher?'👩‍🏫 Ms. Anna · Teacher':'🧑‍🎓 Student')+'</div><div class="speaker-caption" id="'+role+'Caption">'+(teacher?'Examiner':'Candidate')+'</div></div>';
 }
 function getVoice(gender){
  const voices=window.speechSynthesis?.getVoices?.()||[];
