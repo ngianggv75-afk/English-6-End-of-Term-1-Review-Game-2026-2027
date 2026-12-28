@@ -301,7 +301,7 @@ if('speechSynthesis'in window){
 }
 function speakExamLine(line,role='teacher'){
  if(!('speechSynthesis'in window)||typeof SpeechSynthesisUtterance==='undefined'){
-  alert('Thiết bị/trình duyệt chưa hỗ trợ đọc tiếng Anh. Hãy thử mở game bằng Safari (iPhone) hoặc Chrome (Android).');
+  alert(/Android/i.test(navigator.userAgent)?'Trình duyệt bên trong Zalo/Facebook không hỗ trợ chức năng đọc tiếng Anh của bài thi nói. Thầy/cô hãy chọn Mở bằng trình duyệt hoặc sao chép link game và mở trực tiếp bằng Chrome. Khi mở bằng Chrome, âm thanh sẽ hoạt động.':'Trình duyệt hiện tại chưa hỗ trợ đọc tiếng Anh. Hãy mở game bằng Chrome hoặc Safari mới nhất.');
   return;
  }
  const synth=window.speechSynthesis;
