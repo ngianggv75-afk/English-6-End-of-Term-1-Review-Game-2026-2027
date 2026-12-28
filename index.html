@@ -293,28 +293,29 @@ function getVoice(gender){
  }
  return en.find(x=>maleHints.test(x.name))||en.find(x=>/en-us/i.test(x.lang))||en[0]||null;
 }
-function waitForSpeechVoices(){
- return new Promise(resolve=>{
-  const synth=window.speechSynthesis;
-  let done=false;
-  const finish=()=>{if(done)return;done=true;if(synth.removeEventListener)synth.removeEventListener('voiceschanged',check);resolve(synth.getVoices()||[])};
-  const check=()=>{if((synth.getVoices()||[]).length)finish()};
-  check();
-  if(!done&&synth.addEventListener)synth.addEventListener('voiceschanged',check,{once:true});
-  setTimeout(finish,1200);
- });
+// Warm up voices early. Do not await before speak(): mobile browsers may
+// reject speech after the original tap gesture has been lost.
+if('speechSynthesis'in window){
+ window.speechSynthesis.getVoices();
+ window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices();
 }
-async function speakExamLine(line,role='teacher'){
- if(!('speechSynthesis'in window))return;
+function speakExamLine(line,role='teacher'){
+ if(!('speechSynthesis'in window)||typeof SpeechSynthesisUtterance==='undefined'){
+  alert('Thiết bị/trình duyệt chưa hỗ trợ đọc tiếng Anh. Hãy thử mở game bằng Safari (iPhone) hoặc Chrome (Android).');
+  return;
+ }
  const synth=window.speechSynthesis;
  synth.cancel();
  const card=$(role+'Card'),caption=$(role+'Caption');
  if(card)card.classList.add('speaking');
  if(caption)caption.textContent=role==='teacher'?'Speaking…':'Answering…';
- await waitForSpeechVoices();
- const u=new SpeechSynthesisUtterance(line);u.lang='en-US';u.rate=role==='teacher'?.88:.91;u.pitch=role==='teacher'?1.18:1.02;
- const voice=getVoice(role==='teacher'?'female':'male');if(voice)u.voice=voice;
+ const u=new SpeechSynthesisUtterance(line);
+ u.lang='en-US';u.rate=role==='teacher'?.88:.91;u.pitch=role==='teacher'?1.18:1.02;
+ const voice=getVoice(role==='teacher'?'female':'male');
+ if(voice)u.voice=voice;
  u.onend=u.onerror=()=>{if(card)card.classList.remove('speaking');if(caption)caption.textContent=role==='teacher'?'Examiner':'Candidate'};
+ // Keep resume() and speak() synchronous within the user's tap.
+ synth.resume();
  synth.speak(u);
 }
 function stopSpeakingTimer(){if(speakingTimer){clearInterval(speakingTimer);speakingTimer=null}}
@@ -371,7 +372,7 @@ function renderSpeakingExam(){
   $('sdFeedback').innerHTML='<span>🌟</span><div><strong>'+ (i===0?'Good choice!':'Excellent!')+'</strong><small>Listen and practise your answer.</small></div>';
   speakExamLine(answer,'student');
  });
- if(speakingExamIndex===-1)speakTeacher();
+ // Mobile browsers require a deliberate tap to start speech; use the speaker button.
  $('nextExamStep').onclick=()=>{
   if(speakingExamIndex===8){
    stopSpeakingTimer();speechSynthesis.cancel();completed.add(10);unlocked=10;renderStages();trackerPing(completed.size>=11?'completed':'playing',true);
