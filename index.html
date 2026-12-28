@@ -271,21 +271,36 @@ function speakingCharacter(role,gender){
 function getVoice(gender){
  const voices=window.speechSynthesis?.getVoices?.()||[];
  const en=voices.filter(v=>/^en(-|_)/i.test(v.lang));
- const femaleHints=/female|samantha|victoria|karen|zira|aria|jenny|susan|google us english/i;
- const maleHints=/male|david|mark|guy|christopher|eric|alex/i;
- let v=gender==='female'?en.find(x=>femaleHints.test(x.name)):en.find(x=>maleHints.test(x.name));
- return v||en.find(x=>x.lang.toLowerCase().startsWith('en-us'))||en[0]||null;
+ const femaleHints=/female|samantha|victoria|karen|zira|aria|jenny|susan|google us english|ava|allison|sonia|natasha|moira|tessa|fiona|serena/i;
+ const maleHints=/male|david|mark|guy|christopher|eric|alex|daniel|james|thomas|fred|george/i;
+ if(gender==='female'){
+  return en.find(x=>femaleHints.test(x.name))||en.find(x=>!maleHints.test(x.name)&&/en-us/i.test(x.lang))||en.find(x=>!maleHints.test(x.name))||null;
+ }
+ return en.find(x=>maleHints.test(x.name))||en.find(x=>/en-us/i.test(x.lang))||en[0]||null;
 }
-function speakExamLine(line,role='teacher'){
+function waitForSpeechVoices(){
+ return new Promise(resolve=>{
+  const synth=window.speechSynthesis;
+  let done=false;
+  const finish=()=>{if(done)return;done=true;if(synth.removeEventListener)synth.removeEventListener('voiceschanged',check);resolve(synth.getVoices()||[])};
+  const check=()=>{if((synth.getVoices()||[]).length)finish()};
+  check();
+  if(!done&&synth.addEventListener)synth.addEventListener('voiceschanged',check,{once:true});
+  setTimeout(finish,1200);
+ });
+}
+async function speakExamLine(line,role='teacher'){
  if(!('speechSynthesis'in window))return;
- speechSynthesis.cancel();
+ const synth=window.speechSynthesis;
+ synth.cancel();
  const card=$(role+'Card'),caption=$(role+'Caption');
  if(card)card.classList.add('speaking');
  if(caption)caption.textContent=role==='teacher'?'Speaking…':'Answering…';
- const u=new SpeechSynthesisUtterance(line);u.lang='en-US';u.rate=role==='teacher'?.88:.91;u.pitch=role==='teacher'?1.12:1.02;
+ await waitForSpeechVoices();
+ const u=new SpeechSynthesisUtterance(line);u.lang='en-US';u.rate=role==='teacher'?.88:.91;u.pitch=role==='teacher'?1.18:1.02;
  const voice=getVoice(role==='teacher'?'female':'male');if(voice)u.voice=voice;
  u.onend=u.onerror=()=>{if(card)card.classList.remove('speaking');if(caption)caption.textContent=role==='teacher'?'Examiner':'Candidate'};
- speechSynthesis.speak(u);
+ synth.speak(u);
 }
 function stopSpeakingTimer(){if(speakingTimer){clearInterval(speakingTimer);speakingTimer=null}}
 function startSpeakingTimer(){
