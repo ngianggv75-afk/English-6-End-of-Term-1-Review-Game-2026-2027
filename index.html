@@ -60,6 +60,11 @@ footer{text-align:center;color:#718096;font-size:12px;margin:24px 0;display:flex
 .speaker-card.speaking{border:2px solid #18a18c;background:#e9fbf5;box-shadow:0 0 0 4px #18a18c20}
 .speaker-card.speaking .mouth{animation:talkMouth .13s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center;fill:#5b1725}
 @keyframes talkMouth{from{transform:scaleY(.65)}to{transform:scaleY(3.2)}}
+.speaker-card.speaking .speaker-avatar{animation:speakerTalk .34s ease-in-out infinite alternate}
+@keyframes speakerTalk{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+.exam-scene{box-shadow:0 8px 22px #145a6320}
+.speaker-card.teacher{background:linear-gradient(145deg,#fff7f0,#fff)}
+.speaker-card.student{background:linear-gradient(145deg,#effff8,#fff)}
 .teacher-question{font-size:18px;font-weight:700;color:#174e61}
 .answer-choice{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer}
 .answer-choice.selected{border-color:var(--teal);background:#eaf9f7}
